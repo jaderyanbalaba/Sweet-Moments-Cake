@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweet Moments — Cake Studio</title>
+  <meta name="description" content="Handmade celebration cakes for kids, adults, milestones, and weddings. Made to order with love." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="announce">Freshly baked for every milestone • Pre-order your celebration cake today</div>
+
+  <header class="header" id="top">
+    <div class="header-inner">
+      <button class="brand" data-scroll="home" aria-label="Sweet Moments home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20h16"/><path d="M5 20c0-4 1.5-7 3-7s1.5 1 3 1 1.5-1 3-1 3 3 3 7"/>
+            <path d="M12 13V9"/><path d="M10.5 9h3l-1.5-3z"/><circle cx="12" cy="5" r="1.1"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Sweet Moments</span>
+          <span class="brand-sub">Cake Studio</span>
+        </span>
+      </button>
+
+      <nav class="nav">
+        <button data-scroll="shop">Shop</button>
+        <button data-scroll="occasions">Occasions</button>
+        <button data-scroll="why">Why Us</button>
+        <button data-scroll="story">Our Story</button>
+        <button data-scroll="contact">Contact</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="favBtn" aria-label="Favorites">♥<span class="badge-dot" id="favCount"></span></button>
+        <button class="icon-btn cart-btn" id="cartBtn" aria-label="Open cart">🛍<span class="badge-dot" id="cartCount"></span></button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <button data-scroll="shop">Shop Cakes</button>
+    <button data-scroll="occasions">Occasions</button>
+    <button data-scroll="why">Why Us</button>
+    <button data-scroll="story">Our Story</button>
+    <button data-scroll="contact">Contact</button>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">Handmade for your special day</span>
+        <h1>A cake for every <em>beautiful</em> moment.</h1>
+        <p>From colorful kids' birthdays to elegant weddings and golden milestones, find a design that makes your celebration unforgettable.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" data-scroll="shop">Explore cakes</button>
+          <button class="btn btn-outline" id="customCta">Design a custom cake</button>
+        </div>
+        <div class="hero-trust">
+          <span>Freshly baked to order</span>
+          <span>Fully customizable</span>
+          <span>Local delivery</span>
+        </div>
+      </div>
+
+      <div class="hero-art reveal">
+        <div class="hero-frame">
+          <img src="images/hero_celebration.jpg" alt="A celebration cake by Sweet Moments" />
+          <div class="hero-badge">
+            <span class="dot">★</span>
+            <div><b>Loved by celebrants</b><small>Beautiful cakes, joyful memories</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <div class="strip">
+      <div class="strip-inner">
+        <span>★ 4.9 average rating</span>
+        <span>♥ 1,200+ happy celebrations</span>
+        <span>✓ Halal-friendly options</span>
+        <span>◆ Made-to-order daily</span>
+      </div>
+    </div>
+
+    <!-- Occasions / categories -->
+    <section id="occasions" class="occasions">
+      <div class="occasions-row" id="catRow"></div>
+    </section>
+
+    <!-- Shop -->
+    <section id="shop" class="shop">
+      <div class="shop-head">
+        <div>
+          <p class="kicker">Our collection</p>
+          <h2>Made for your moment</h2>
+          <p class="lead">Choose an occasion, then personalize the flavor, color, message, and finishing details.</p>
+        </div>
+        <div class="shop-controls">
+          <div class="search">
+            <span class="search-ico">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search cakes..." />
+          </div>
+          <select id="sortSelect" class="select">
+            <option value="featured">Featured</option>
+            <option value="rating">Top rated</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cake-grid" id="cakeGrid"></div>
+      <div class="empty" id="emptyState" hidden>
+        <div class="empty-icon">🍰</div>
+        <h3>No cakes found</h3>
+        <p>Try another search or occasion.</p>
+      </div>
+    </section>
+
+    <!-- Why choose us -->
+    <section id="why" class="why">
+      <div class="why-inner">
+        <div class="why-item">
+          <div class="wi-num">01</div>
+          <h3>Made to order</h3>
+          <p>Every cake is baked fresh for your date — never from a freezer. You get flavor and finish at their peak.</p>
+        </div>
+        <div class="why-item">
+          <div class="wi-num">02</div>
+          <h3>Truly customizable</h3>
+          <p>Flavor, size, color, message, and toppers — designed around your theme, not a fixed template.</p>
+        </div>
+        <div class="why-item">
+          <div class="wi-num">03</div>
+          <h3>Detail-obsessed</h3>
+          <p>Hand-piped florals, clean lines, and thoughtful finishing so your centerpiece photographs as well as it tastes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section id="story" class="story">
+      <div class="story-art reveal">
+        <img src="images/cake_story.jpg" alt="A handcrafted Sweet Moments cake" />
+      </div>
+      <div class="story-copy reveal">
+        <span class="eyebrow">Baked with heart</span>
+        <h2>Your story, made delicious.</h2>
+        <p>We believe every cake should feel personal. Our studio combines thoughtful design, familiar flavors, and handcrafted details to create a centerpiece that truly belongs to your celebration.</p>
+        <div class="stats">
+          <div><p class="stat-num">100%</p><p class="stat-label">Made to order</p></div>
+          <div><p class="stat-num">6+</p><p class="stat-label">Occasions</p></div>
+          <div><p class="stat-num">∞</p><p class="stat-label">Sweet ideas</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testi">
+      <div class="testi-inner">
+        <div class="testi-head">
+          <p class="kicker" style="color:var(--gold)">Loved by many</p>
+          <h2>What our celebrants say</h2>
+        </div>
+        <div class="testi-grid">
+          <div class="tcard">
+            <div class="stars">★★★★★</div>
+            <p>"The wedding cake was stunning and tasted even better. Everyone asked where we got it."</p>
+            <div class="who">Maria &amp; James<small>Wedding · Ivory Romance</small></div>
+          </div>
+          <div class="tcard">
+            <div class="stars">★★★★★</div>
+            <p>"My daughter's dinosaur cake was the highlight of her party. Beautiful and so moist."</p>
+            <div class="who">Liza T.<small>Kids · Dinosaur Party</small></div>
+          </div>
+          <div class="tcard">
+            <div class="stars">★★★★★</div>
+            <p>"Ordered a custom 50th cake with gold details. Elegant, on time, and delicious."</p>
+            <div class="who">Robert M.<small>Milestone · Golden Fifty</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom CTA -->
+    <section class="custom-cta">
+      <div class="cta-inner">
+        <div>
+          <p class="kicker">Need something one of a kind?</p>
+          <h2>Let's create your dream cake.</h2>
+          <p class="lead">Tell us your occasion, theme, colors, servings, and favorite flavors. We'll help you shape a cake as unique as your celebration.</p>
+        </div>
+        <button class="btn btn-primary" id="customCta2">Start your custom order</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20h16"/><path d="M5 20c0-4 1.5-7 3-7s1.5 1 3 1 1.5-1 3-1 3 3 3 7"/>
+              <path d="M12 13V9"/><path d="M10.5 9h3l-1.5-3z"/><circle cx="12" cy="5" r="1.1"/>
+            </svg>
+          </span>
+          <span class="brand-name">Sweet Moments</span>
+        </div>
+        <p>Celebration cakes for kids, adults, milestone birthdays, weddings, and every sweet moment in between.</p>
+        <div class="social">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Visit &amp; contact</h3>
+        <p>📍 Your city, Philippines</p>
+        <p>📞 +63 900 000 0000</p>
+        <p>📅 Tue–Sun, 9 AM–6 PM</p>
+      </div>
+      <div class="footer-col">
+        <h3>Get sweet updates</h3>
+        <p>New designs, seasonal flavors, and offers.</p>
+        <form class="subscribe" onsubmit="return false;">
+          <input type="email" placeholder="Email address" />
+          <button class="btn btn-primary" type="submit">→</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Sweet Moments Cake Studio. Made with love and buttercream.</div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Your cake box</h2>
+      <button class="icon-btn" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot">
+      <div class="subtotal"><span>Subtotal</span><span id="subtotal">₱0</span></div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Proceed to checkout</button>
+      <p class="fine">Final price may vary for custom details.</p>
+    </div>
+  </aside>
+
+  <!-- Favorites drawer -->
+  <aside class="drawer fav-drawer" id="favDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Your favorites</h2>
+      <button class="icon-btn" id="favClose" aria-label="Close favorites">✕</button>
+    </div>
+    <div class="drawer-body" id="favBody"></div>
+  </aside>
+
+  <!-- Product modal -->
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div class="modal-grid">
+        <div class="modal-art" id="modalArt"></div>
+        <div class="modal-info">
+          <p class="modal-cat" id="modalCat"></p>
+          <h3 id="modalName"></h3>
+          <div class="modal-rating"><span id="modalRating"></span> <span class="modal-reviews" id="modalReviews"></span></div>
+          <p class="modal-desc" id="modalDesc"></p>
+          <label class="field-label">Flavor</label>
+          <select class="select" id="flavorSelect">
+            <option>Chocolate Fudge</option>
+            <option>Vanilla Confetti</option>
+            <option>Ube Velvet</option>
+            <option>Strawberry Cream</option>
+          </select>
+          <label class="field-label">Size</label>
+          <select class="select" id="sizeSelect">
+            <option value="6">6-inch • 8–10 servings</option>
+            <option value="8">8-inch • 15–20 servings</option>
+            <option value="10">10-inch • 25–30 servings</option>
+          </select>
+          <div class="modal-buy">
+            <div><p class="starts">Starts at</p><p class="modal-price" id="modalPrice"></p></div>
+            <button class="btn btn-primary" id="modalAdd">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
